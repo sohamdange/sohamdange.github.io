@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react'
+import { EngineCostDrawing } from '@/components/figures/EngineCostFigure'
 import { RigLayoutDrawing } from '@/components/figures/RigLayoutFigure'
 import { SolverErrorDrawing } from '@/components/figures/SolverErrorFigure'
 
@@ -9,6 +10,7 @@ import { SolverErrorDrawing } from '@/components/figures/SolverErrorFigure'
  * home page can never show a different version of a figure than the article.
  */
 const drawings: Record<string, ComponentType> = {
+  EngineCost: EngineCostDrawing,
   RigLayout: RigLayoutDrawing,
   SolverError: SolverErrorDrawing,
 }

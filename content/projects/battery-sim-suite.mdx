@@ -1,0 +1,34 @@
+---
+title: Battery Sim Suite, a Desktop Tool for Battery Pack Simulation
+date: 2026-12-10
+tags:
+  - Simulation
+  - Battery Modeling
+  - Electro-Thermal
+  - Tool Building
+slug: battery-sim-suite
+featured: true
+summary: A Windows app that simulates a battery pack cell by cell, from a single load step to ten years of daily use. It grew out of my master's thesis.
+homeTitle: A desktop tool that simulates battery packs cell by cell
+homeSummary: Build a pack, give it a load, and see what happens to every cell. The cell model can be a fast circuit or detailed electrochemistry.
+homeFigure: EngineCost
+homeFigureCaption: Run time by cell model, for one cell over one cycle
+---
+
+## What It Is
+
+The cells in a battery pack are never quite the same. Some have more resistance, some hold less
+charge, and some sit where the cooling air arrives already warm. A model that treats the pack as
+one large cell hides all of that.
+
+Battery Sim Suite simulates every cell. You describe a cell, arrange cells into a pack, and build
+up a load from single steps to years of use. The app then shows the current, voltage, charge and
+temperature of each cell over time. The cell model can be a fast circuit or a detailed
+electrochemical one, based on the open-source PyBaMM library.
+
+<EngineCostFigure />
+
+## Find Out More
+
+The [Battery Sim Suite website](https://sohamdange.github.io/battery-sim-releases/) has the free
+download, the full feature list, a getting-started guide and short videos.

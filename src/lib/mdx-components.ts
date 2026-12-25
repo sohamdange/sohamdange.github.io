@@ -1,4 +1,5 @@
 import CycleDynamicsFigure from '@/components/figures/CycleDynamicsFigure'
+import EngineCostFigure from '@/components/figures/EngineCostFigure'
 import ForceLawFigure from '@/components/figures/ForceLawFigure'
 import MechanismMountFigure from '@/components/figures/MechanismMountFigure'
 import PumpMechanismFigure from '@/components/figures/PumpMechanismFigure'
@@ -16,6 +17,7 @@ import TransientDecayFigure from '@/components/figures/TransientDecayFigure'
  */
 export const mdxComponents = {
   CycleDynamicsFigure,
+  EngineCostFigure,
   ForceLawFigure,
   MechanismMountFigure,
   PumpMechanismFigure,
