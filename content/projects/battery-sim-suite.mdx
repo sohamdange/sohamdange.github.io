@@ -8,132 +8,35 @@ tags:
   - Tool Building
 slug: battery-sim-suite
 featured: true
-summary: A Windows app that simulates a battery pack cell by cell, from a single load step to ten years of daily use. It grew out of my master's thesis. The same pack and schedule run on five cell models, from a simple circuit to full electrochemistry, so the model can be chosen to fit the question.
+summary: A Windows app that simulates a battery pack cell by cell, from a single load step to ten years of daily use. It grew out of my master's thesis.
 homeTitle: A desktop tool that simulates battery packs cell by cell
 homeSummary: One pack, one load schedule, five cell models. In a simulated study built on it, two temperature sensors were enough to track all 192 cells of an air-cooled pack.
 homeFigure: SensorLayout
 homeFigureCaption: A 192-cell pack, with the two measured cells filled in
 ---
 
-## Problem Definition
+## What It Is
 
-A battery pack is specified as if it were one large cell. It has one voltage, one capacity and
-one temperature limit. Inside, it is dozens or hundreds of cells that are never quite the same.
-Some have more resistance, some hold less charge, and some sit where the cooling air arrives
-already warm.
+The cells in a battery pack are never quite the same. Some have more resistance, some hold less
+charge, and some sit where the cooling air arrives already warm. A model that treats the pack as
+one large cell hides all of that.
 
-Those differences feed each other:
+Battery Sim Suite simulates every cell. You describe a cell, arrange cells into a pack, and build
+up a load from single steps to years of use. The app then shows the current, voltage, charge and
+temperature of each cell over time. The cell model can be a fast circuit or a detailed
+electrochemical one, based on the open-source PyBaMM library.
 
-- Cells wired in **parallel** share a voltage, not a current. A cell with higher resistance
-  takes less of the load and its neighbours take more.
-- Current makes **heat**, heat moves between neighbours, and temperature changes resistance,
-  which changes the current split again.
-- **Ageing** does the same thing over years. Capacity falls, resistance grows, and cells that
-  started close together drift apart.
+## What It Has Shown
 
-A model that treats the pack as one average cell cannot show any of this. My master's thesis at
-Virginia Tech was a first attempt at one that could: a MATLAB tool that coupled an electrical
-circuit model to a thermal model across a battery module. Battery Sim Suite started from that
-work in 2025, as an application other engineers can install and use.
-
-The question it exists to answer is a practical one. Given this cell, this layout and this way of
-using it, what happens to every cell in the pack?
-
-## Architecture Overview
-
-A study is assembled from parts that are each defined once and reused.
-
-- **Cell.** Its capacity, voltage limits and the data its models need. One physical cell can hold
-  several named configurations, such as a circuit model and an ageing study.
-- **Pack.** Cells arranged in layers and wired in series and parallel, with a resistance on every
-  link. Thermal connections between neighbours are worked out from the cell positions.
-- **Load schedule.** Steps make a sequence, sequences make a day, days fill a year, and years run
-  in order. The pack carries its state and its ageing from one year into the next.
-- **Results.** Current, voltage, state of charge and temperature for each cell, viewed as traces
-  or as a map of the pack.
-
-During a run, the pack model and the cell models trade a small set of numbers at every time step.
-
-<PackLoopFigure />
-
-The built-in cell model is an equivalent circuit: a resistor with up to three
-resistor-capacitor pairs, looked up by state of charge and temperature. A free add-on brings
-four more engines based on the open-source [PyBaMM](https://pybamm.org) library. One is a second,
-independent circuit model. The other three are electrochemical, in rising order of detail: SPM,
-SPMe and DFN.
-
-Everything runs on the user's own computer, with no cloud and nothing else to install.
-
-## Key Design Decisions
-
-**Solve every cell.** The pack is never reduced to an average cell. Each one has its own current,
-voltage, state of charge and temperature, and can have its own capacity and resistance, either
-entered directly or drawn from a measured spread. The draw is seeded, so the same seed gives the
-same pack on every run.
-
-**Give every cell model the same connection to the pack.** The add-on engines use the same packs,
-schedules, thermal model and results as the built-in one. Changing the physics does not mean
-rebuilding the study, so a question can be explored on a fast model and the cases that matter
-confirmed on a detailed one.
-
-<EngineCostFigure />
-
-**Describe use the way it happens.** A pack in service does not see one test profile repeated
-forever. It sees weekdays, weekends, summers and winters. Building the load up from steps to days
-to years makes a ten-year study something a person can read and edit.
-
-**Record what produced each result.** Every result keeps the engine, solver and cell configuration
-behind it. Two runs can then be compared knowing exactly what was different between them.
-
-## Tradeoffs
-
-**Detail costs time.** For one cell over one cycle, the full electrochemical model took about
-thirty times as long as the built-in circuit. A pack multiplies that by the number of cells, and
-a long schedule multiplies it again.
-
-**One temperature per cell.** The pack thermal model follows heat between cells and out to the air
-or a coolant plate. It does not resolve the gradient inside a cell, which my thesis model did.
-
-**The model is only as good as the cell data.** The circuit model needs resistance tables measured
-across temperature, and the electrochemical ones need a full parameter set. The app checks the
-format of what it is given. It cannot check that the numbers describe your cell.
-
-**Windows only.** One installer carries everything it needs, for Windows 10 and 11.
-
-## Results
-
-The clearest test of the tool so far is a study I did with Nachiket Bhate, presented as a poster
-at the PyBaMM Conference 2026 in Ann Arbor. Packs usually carry only a few temperature sensors, so
-most cells are never measured. We asked how few sensors are enough, and where they should go.
-
-The suite simulated 14 runs of an air-cooled pack of 192 cells, using an electrochemical cell
-model with ageing. The runs covered hard cycling and home solar storage, uneven airflow,
-deliberately bad cells and packs that were already worn. Seven runs were used to choose the sensor
-positions, in a separate tool, and seven were held back to test them.
+Packs usually carry only a few temperature sensors. Nachiket Bhate and I used the app to ask how
+few are enough, and presented the answer at the PyBaMM Conference 2026. In simulation, two
+well-placed sensors were enough to estimate the temperature of all 192 cells in an air-cooled pack.
 
 <SensorLayoutFigure />
 
-- **Two sensors were enough.** One failed the accuracy target we set. Two met it.
-- **It held on unseen runs.** All seven met the target. The worst had a typical (RMS) error of
-  0.44 °C across the pack.
-- **The largest miss was a bad cell.** One faulty cell near the air inlet was off by 2.27 °C. That
-  is the kind of cell a designer most wants to see, so it is the number to improve.
+## Find Out More
 
-These are simulated temperatures checked against simulated temperatures. They show that the method
-works, not yet that it works on hardware.
-
-## What I'd Improve Next
-
-1. **Check it against a real pack.** Measured temperatures are the missing piece of the sensor
-   study.
-2. **Use a more detailed thermal model**, and extend the sensor study to packs with more than one
-   layer.
-3. **Bring sensor placement into the app**, so the whole workflow runs in one place.
-
----
-
-*Battery Sim Suite is free to use with a licence key. The
-[product site](https://sohamdange.github.io/battery-sim-releases/) has the download, a guide and
-short videos, and the
-[full sensor study](https://sohamdange.github.io/battery-sim-releases/case-studies/thermal-sensor-placement/)
-is there too. It uses PyBaMM and is not affiliated with or endorsed by the PyBaMM team.*
+The [Battery Sim Suite website](https://sohamdange.github.io/battery-sim-releases/) has the free
+download, the full feature list, a getting-started guide and short videos. The
+[sensor study](https://sohamdange.github.io/battery-sim-releases/case-studies/thermal-sensor-placement/)
+is written up there too.
