@@ -171,11 +171,6 @@ drawings the write-ups use, so the two cannot drift. An unknown name fails the b
 
 Limits and shared copy live in `src/lib/constants.ts`.
 
-### AFM simulator
-`TipSimulatorFigure` solves every slider position at build time with `src/lib/afm.ts`, and
-`TipSimulator` (client) only picks one. Do not move the solver into the browser. `ForceLawFigure`
-reads its constants from the same file.
-
 ## Content Architecture
 * Projects: `/content/projects/[slug].mdx` — frontmatter: `title`, `date`, `tags`, `slug`, `summary`, optional `featured`, optional `draft`
 * Writing: `/content/writing/[slug].mdx` — frontmatter: `title`, `date`, `tags`, `slug`, `summary`, `category`, optional `draft`
@@ -198,7 +193,8 @@ content of its own; add a job by adding an object, never by editing JSX.
   midnight and can roll back a month once the local timezone is applied.
 * Entries are listed newest first in the file itself, so the page never sorts.
 * `projectSlug` on an entry renders a link to `/projects/[slug]`. This is the whole reason the
-  resume is a page and not a PDF — keep the slug valid or drop the field.
+  resume is a page and not a PDF — keep the slug valid or drop the field. The link hides itself
+  while that project is a draft.
 * Bullets are capped at **3 per role** by editorial decision, not by code. The PDF is the
   exhaustive artifact; this page is the scannable one that links out to depth.
 * Section headings and the section rail both read from `resumeSections` in `resume.ts`, so a
@@ -281,10 +277,10 @@ All pages are fully implemented and deployed to https://sohamdange.github.io
 
 | Page | Status |
 |---|---|
-| `/` | Built — hero drawing, 3 projects with figures |
-| `/projects` | Built — titled "Featured Projects", lists all 3 |
+| `/` | Built — hero drawing, 2 projects with figures |
+| `/projects` | Built — titled "Featured Projects", lists the 2 published |
 | `/projects/afm-simulation` | Built — placeholder content |
-| `/projects/oxygen-concentrator` | Built — placeholder content |
+| `/projects/oxygen-concentrator` | Hidden — `draft: true` until the write-up is finished |
 | `/projects/condensate-pump-test-rig` | Built — placeholder content |
 | `/writing` | Built — category filter tabs, empty state message |
 | `/writing/[slug]` | Built — route ready, no posts yet |

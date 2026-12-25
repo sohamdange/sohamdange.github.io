@@ -5,7 +5,6 @@ import PumpMechanismFigure from '@/components/figures/PumpMechanismFigure'
 import RigLayoutFigure from '@/components/figures/RigLayoutFigure'
 import SolverErrorFigure from '@/components/figures/SolverErrorFigure'
 import SweepRangeFigure from '@/components/figures/SweepRangeFigure'
-import TipSimulatorFigure from '@/components/figures/TipSimulatorFigure'
 import TransientDecayFigure from '@/components/figures/TransientDecayFigure'
 
 /**
@@ -23,6 +22,5 @@ export const mdxComponents = {
   RigLayoutFigure,
   SolverErrorFigure,
   SweepRangeFigure,
-  TipSimulatorFigure,
   TransientDecayFigure,
 }

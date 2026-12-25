@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import ResumeNav from '@/components/ResumeNav'
+import { getProjectSlugs } from '@/lib/mdx'
 import {
   achievements,
   education,
@@ -76,8 +77,13 @@ function Bullets({ items }: { items: string[] }) {
   )
 }
 
-/** Points at the project page that covers a role or capstone in depth. */
+/**
+ * Points at the project page that covers a role or capstone in depth.
+ * Renders nothing while that project is a draft, since the page does not exist.
+ */
 function ProjectLink({ slug }: { slug: string }) {
+  if (!getProjectSlugs().includes(slug)) return null
+
   return (
     <Link
       href={`/projects/${slug}`}
