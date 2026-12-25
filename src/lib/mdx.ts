@@ -19,10 +19,6 @@ export interface ProjectFrontmatter {
   /** Name of a drawing in `project-drawings.ts`, shown beside the project on the home page. */
   homeFigure?: string
   homeFigureCaption?: string
-  /** Set on one project to put its drawing in the home page hero. */
-  heroFigure?: string
-  heroCaption?: string
-  heroLinkLabel?: string
   draft?: boolean
 }
 
@@ -105,11 +101,6 @@ export function getFeaturedProjects(limit: number): ProjectFrontmatter[] {
   return getAllProjects()
     .filter((project) => project.featured === true)
     .slice(0, limit)
-}
-
-/** The newest project that offers a hero drawing, if there is one. */
-export function getHeroProject(): ProjectFrontmatter | undefined {
-  return getAllProjects().find((project) => project.heroFigure)
 }
 
 export function getProject(slug: string): {

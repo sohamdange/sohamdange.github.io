@@ -1,24 +1,22 @@
 import Link from 'next/link'
 import FeaturedProject from '@/components/FeaturedProject'
-import { getFeaturedProjects, getAllWriting, getHeroProject } from '@/lib/mdx'
+import { getFeaturedProjects, getAllWriting } from '@/lib/mdx'
 import {
   FEATURED_PROJECT_LIMIT,
   RECENT_WRITING_LIMIT,
 } from '@/lib/constants'
-import { getDrawing } from '@/lib/project-drawings'
+import { glance } from '@/lib/home'
 
 export default function Home() {
   const featuredProjects = getFeaturedProjects(FEATURED_PROJECT_LIMIT)
   const recentWriting = getAllWriting().slice(0, RECENT_WRITING_LIMIT)
-  const heroProject = getHeroProject()
-  const HeroDrawing = heroProject?.heroFigure ? getDrawing(heroProject.heroFigure) : null
 
   return (
     <div className="max-w-wide mx-auto px-6 md:px-8 py-16">
       {/* Hero */}
-      <section className="mb-20 grid items-center gap-12 md:grid-cols-[2fr_3fr]">
+      <section className="mb-20 grid items-center gap-12 md:grid-cols-2 md:gap-14 md:py-8">
         <div className="min-w-0">
-          <h1 className="font-display text-5xl text-brand-text tracking-display leading-tight mb-3">
+          <h1 className="font-display text-5xl text-brand-text tracking-display leading-tight mb-3 lg:text-6xl">
             Soham Dange
           </h1>
           <p className="text-brand-muted text-base mb-6">Mechanical Engineer</p>
@@ -28,20 +26,14 @@ export default function Home() {
           </p>
         </div>
 
-        {heroProject && HeroDrawing && (
-          <figure className="min-w-0">
-            <HeroDrawing />
-            <figcaption className="mt-5 text-sm leading-reading text-brand-muted">
-              {heroProject.heroCaption}{' '}
-              <Link
-                href={`/projects/${heroProject.slug}`}
-                className="text-brand-accent underline underline-offset-4 hover:text-brand-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent active:text-brand-accent-hover transition-colors"
-              >
-                {heroProject.heroLinkLabel ?? heroProject.title}
-              </Link>
-            </figcaption>
-          </figure>
-        )}
+        <dl className="min-w-0 divide-y divide-brand-border border-y border-brand-border text-[0.9375rem] leading-relaxed">
+          {glance.map((entry) => (
+            <div key={entry.label} className="flex gap-6 py-4">
+              <dt className="w-16 shrink-0 text-brand-muted">{entry.label}</dt>
+              <dd className="min-w-0 text-brand-text">{entry.text}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       {/* Featured Projects */}

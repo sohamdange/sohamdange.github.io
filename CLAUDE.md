@@ -157,16 +157,16 @@ against `--color-bg`.
 | `sitemap.ts` / `robots.ts` | Generated at build into `/out` as `sitemap.xml` and `robots.txt` |
 
 ## Home Page Structure
-Figures lead the page. Three sections, all data-driven — no content hardcoded in the component:
-1. **Hero** — name, role, positioning line, beside the drawing of the one project that sets
-   `heroFigure` (with `heroCaption` and `heroLinkLabel`)
+Three sections, all data-driven — no content hardcoded in the component:
+1. **Hero** — name, role, positioning line, beside three short lines (Now, Building, Before)
+   from `src/lib/home.ts`. The hero is about Soham, so no project goes in it.
 2. **Selected work** — projects with `featured: true`, date desc, limit `FEATURED_PROJECT_LIMIT`.
    Optional frontmatter: `homeTitle`, `homeSummary`, `homeFigure`, `homeFigureCaption`.
    A project without `homeFigure` runs as text alone.
 3. **Recent writing** — newest posts, limit `RECENT_WRITING_LIMIT`. The section is absent until
    there is a post.
 
-`homeFigure` and `heroFigure` name a drawing in `src/lib/project-drawings.ts`. Those are the same
+`homeFigure` names a drawing in `src/lib/project-drawings.ts`. Those are the same
 drawings the write-ups use, so the two cannot drift. An unknown name fails the build.
 
 Limits and shared copy live in `src/lib/constants.ts`.
@@ -277,7 +277,7 @@ All pages are fully implemented and deployed to https://sohamdange.github.io
 
 | Page | Status |
 |---|---|
-| `/` | Built — hero drawing, 2 projects with figures |
+| `/` | Built — hero with three-line summary, 2 projects with figures |
 | `/projects` | Built — titled "Featured Projects", lists the 2 published |
 | `/projects/afm-simulation` | Built — placeholder content |
 | `/projects/oxygen-concentrator` | Hidden — `draft: true` until the write-up is finished |

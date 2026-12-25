@@ -1,16 +1,14 @@
 import type { ComponentType } from 'react'
-import { PumpMechanismDrawing } from '@/components/figures/PumpMechanismFigure'
 import { RigLayoutDrawing } from '@/components/figures/RigLayoutFigure'
 import { SolverErrorDrawing } from '@/components/figures/SolverErrorFigure'
 
 /**
- * Drawings a project may name in `homeFigure` or `heroFigure`.
+ * Drawings a project may name in `homeFigure`.
  *
  * The same drawings the write-ups use, without eyebrow or caption, so the
  * home page can never show a different version of a figure than the article.
  */
 const drawings: Record<string, ComponentType> = {
-  PumpMechanism: PumpMechanismDrawing,
   RigLayout: RigLayoutDrawing,
   SolverError: SolverErrorDrawing,
 }
