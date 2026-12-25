@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 import { RigLayoutDrawing } from '@/components/figures/RigLayoutFigure'
+import { SensorLayoutDrawing } from '@/components/figures/SensorLayoutFigure'
 import { SolverErrorDrawing } from '@/components/figures/SolverErrorFigure'
 
 /**
@@ -10,6 +11,7 @@ import { SolverErrorDrawing } from '@/components/figures/SolverErrorFigure'
  */
 const drawings: Record<string, ComponentType> = {
   RigLayout: RigLayoutDrawing,
+  SensorLayout: SensorLayoutDrawing,
   SolverError: SolverErrorDrawing,
 }
 
