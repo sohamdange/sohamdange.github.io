@@ -157,14 +157,24 @@ against `--color-bg`.
 | `sitemap.ts` / `robots.ts` | Generated at build into `/out` as `sitemap.xml` and `robots.txt` |
 
 ## Home Page Structure
-Three sections, all data-driven — no content hardcoded in the component:
-1. **Hero** — name, role, positioning line
-2. **Featured work** — projects with `featured: true`, date desc, limit `FEATURED_PROJECT_LIMIT`
-3. **Recent writing** — newest posts, limit `RECENT_WRITING_LIMIT`, falls back to
-   `WRITING_EMPTY_STATE` when there are none
+Figures lead the page. Three sections, all data-driven — no content hardcoded in the component:
+1. **Hero** — name, role, positioning line, beside the drawing of the one project that sets
+   `heroFigure` (with `heroCaption` and `heroLinkLabel`)
+2. **Selected work** — projects with `featured: true`, date desc, limit `FEATURED_PROJECT_LIMIT`.
+   Optional frontmatter: `homeTitle`, `homeSummary`, `homeFigure`, `homeFigureCaption`.
+   A project without `homeFigure` runs as text alone.
+3. **Recent writing** — newest posts, limit `RECENT_WRITING_LIMIT`. The section is absent until
+   there is a post.
 
-Limits and shared copy live in `src/lib/constants.ts`. Never inline the writing empty-state
-string — both the home page and `WritingList` import the same constant so they cannot drift.
+`homeFigure` and `heroFigure` name a drawing in `src/lib/project-drawings.ts`. Those are the same
+drawings the write-ups use, so the two cannot drift. An unknown name fails the build.
+
+Limits and shared copy live in `src/lib/constants.ts`.
+
+### AFM simulator
+`TipSimulatorFigure` solves every slider position at build time with `src/lib/afm.ts`, and
+`TipSimulator` (client) only picks one. Do not move the solver into the browser. `ForceLawFigure`
+reads its constants from the same file.
 
 ## Content Architecture
 * Projects: `/content/projects/[slug].mdx` — frontmatter: `title`, `date`, `tags`, `slug`, `summary`, optional `featured`, optional `draft`
@@ -271,7 +281,7 @@ All pages are fully implemented and deployed to https://sohamdange.github.io
 
 | Page | Status |
 |---|---|
-| `/` | Built — hero, 2 featured project cards, empty writing state |
+| `/` | Built — hero drawing, 3 projects with figures |
 | `/projects` | Built — titled "Featured Projects", lists all 3 |
 | `/projects/afm-simulation` | Built — placeholder content |
 | `/projects/oxygen-concentrator` | Built — placeholder content |

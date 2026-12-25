@@ -1,4 +1,5 @@
 import Figure from './Figure'
+import { ADHESION, INTERMOLECULAR, tipForce as force } from '@/lib/afm'
 
 /**
  * The tip–surface force law, exactly as implemented in the project's MATLAB.
@@ -18,32 +19,6 @@ import Figure from './Figure'
  * vector-effect so the aspect distortion never thickens the line. Text
  * stays in HTML on top of it, where it can scale and wrap normally.
  */
-
-// Every constant below is read straight from the MATLAB parameter block.
-const HAMAKER = 6e-20 // J
-const TIP_RADIUS = 20e-9 // m
-const INTERMOLECULAR = 1.62868e-10 // a0, m
-const E_TIP = 130e9 // Pa
-const E_SURFACE = 70e9 // Pa
-const POISSON = 0.3
-const SURFACE_ENERGY = 0.03 // J/m²
-
-const E_EFFECTIVE =
-  1 / ((1 - POISSON ** 2) / E_TIP + (1 - POISSON ** 2) / E_SURFACE)
-
-const CONTACT_STIFFNESS =
-  ((4 / 3) * (E_EFFECTIVE * Math.sqrt(TIP_RADIUS))) / (1 - SURFACE_ENERGY ** 2)
-
-/** Adhesion at the moment of contact, the minimum of the curve. */
-const ADHESION = (-HAMAKER * TIP_RADIUS) / (6 * INTERMOLECULAR ** 2)
-
-/** Tip–surface force in newtons for a gap of d metres. */
-function force(gap: number) {
-  if (gap > INTERMOLECULAR) {
-    return (-HAMAKER * TIP_RADIUS) / (6 * gap * gap)
-  }
-  return CONTACT_STIFFNESS * Math.pow(INTERMOLECULAR - gap, 1.5) + ADHESION
-}
 
 // Plot window, chosen so the curve just fills the frame: the repulsive wall
 // reaches the top edge at the left, the attraction has flattened by the right.

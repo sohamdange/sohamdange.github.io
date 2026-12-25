@@ -13,6 +13,16 @@ export interface ProjectFrontmatter {
   slug: string
   summary: string
   featured?: boolean
+  /** Shorter title and summary for the home page. Fall back to `title` and `summary`. */
+  homeTitle?: string
+  homeSummary?: string
+  /** Name of a drawing in `project-drawings.ts`, shown beside the project on the home page. */
+  homeFigure?: string
+  homeFigureCaption?: string
+  /** Set on one project to put its drawing in the home page hero. */
+  heroFigure?: string
+  heroCaption?: string
+  heroLinkLabel?: string
   draft?: boolean
 }
 
@@ -95,6 +105,11 @@ export function getFeaturedProjects(limit: number): ProjectFrontmatter[] {
   return getAllProjects()
     .filter((project) => project.featured === true)
     .slice(0, limit)
+}
+
+/** The newest project that offers a hero drawing, if there is one. */
+export function getHeroProject(): ProjectFrontmatter | undefined {
+  return getAllProjects().find((project) => project.heroFigure)
 }
 
 export function getProject(slug: string): {

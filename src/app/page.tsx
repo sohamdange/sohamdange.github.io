@@ -1,35 +1,54 @@
 import Link from 'next/link'
-import ProjectCard from '@/components/ProjectCard'
-import { getFeaturedProjects, getAllWriting } from '@/lib/mdx'
+import FeaturedProject from '@/components/FeaturedProject'
+import { getFeaturedProjects, getAllWriting, getHeroProject } from '@/lib/mdx'
 import {
   FEATURED_PROJECT_LIMIT,
   RECENT_WRITING_LIMIT,
-  WRITING_EMPTY_STATE,
 } from '@/lib/constants'
+import { getDrawing } from '@/lib/project-drawings'
 
 export default function Home() {
   const featuredProjects = getFeaturedProjects(FEATURED_PROJECT_LIMIT)
   const recentWriting = getAllWriting().slice(0, RECENT_WRITING_LIMIT)
+  const heroProject = getHeroProject()
+  const HeroDrawing = heroProject?.heroFigure ? getDrawing(heroProject.heroFigure) : null
 
   return (
     <div className="max-w-wide mx-auto px-6 md:px-8 py-16">
       {/* Hero */}
-      <section className="mb-20">
-        <h1 className="font-display text-5xl text-brand-text tracking-display leading-tight mb-3">
-          Soham Dange
-        </h1>
-        <p className="text-brand-muted text-base mb-6">Mechanical Engineer</p>
-        <p className="text-brand-text text-lg leading-reading max-w-[540px]">
-          Systems thinker. Tool builder. I work at the intersection of simulation and
-          engineering architecture.
-        </p>
+      <section className="mb-20 grid items-center gap-12 md:grid-cols-[2fr_3fr]">
+        <div className="min-w-0">
+          <h1 className="font-display text-5xl text-brand-text tracking-display leading-tight mb-3">
+            Soham Dange
+          </h1>
+          <p className="text-brand-muted text-base mb-6">Mechanical Engineer</p>
+          <p className="text-brand-text text-lg leading-reading max-w-[540px]">
+            Systems thinker. Tool builder. I work at the intersection of simulation and
+            engineering architecture.
+          </p>
+        </div>
+
+        {heroProject && HeroDrawing && (
+          <figure className="min-w-0">
+            <HeroDrawing />
+            <figcaption className="mt-5 text-sm leading-reading text-brand-muted">
+              {heroProject.heroCaption}{' '}
+              <Link
+                href={`/projects/${heroProject.slug}`}
+                className="text-brand-accent underline underline-offset-4 hover:text-brand-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent active:text-brand-accent-hover transition-colors"
+              >
+                {heroProject.heroLinkLabel ?? heroProject.title}
+              </Link>
+            </figcaption>
+          </figure>
+        )}
       </section>
 
       {/* Featured Projects */}
-      <section className="mb-20">
+      <section>
         <div className="flex items-center justify-between mb-6">
           <h2 className="font-display text-xl text-brand-text tracking-display">
-            Featured Projects
+            Selected work
           </h2>
           <Link
             href="/projects"
@@ -39,36 +58,25 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="flex flex-col gap-4">
-          {featuredProjects.map((project) => (
-            <ProjectCard
-              key={project.slug}
-              title={project.title}
-              slug={project.slug}
-              tags={project.tags}
-              summary={project.summary}
-              date={project.date}
-            />
-          ))}
-        </div>
+        {featuredProjects.map((project) => (
+          <FeaturedProject key={project.slug} project={project} />
+        ))}
       </section>
 
-      {/* Recent Writing */}
-      <section>
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="font-display text-xl text-brand-text tracking-display">
-            Recent Writing
-          </h2>
-          <Link
-            href="/writing"
-            className="text-sm text-brand-muted hover:text-brand-accent focus-visible:outline-none focus-visible:text-brand-accent active:text-brand-accent transition-colors"
-          >
-            All writing →
-          </Link>
-        </div>
-        {recentWriting.length === 0 ? (
-          <p className="text-brand-muted text-sm">{WRITING_EMPTY_STATE}</p>
-        ) : (
+      {/* Recent Writing. Absent until there is a post to show. */}
+      {recentWriting.length > 0 && (
+        <section className="mt-12">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="font-display text-xl text-brand-text tracking-display">
+              Recent Writing
+            </h2>
+            <Link
+              href="/writing"
+              className="text-sm text-brand-muted hover:text-brand-accent focus-visible:outline-none focus-visible:text-brand-accent active:text-brand-accent transition-colors"
+            >
+              All writing →
+            </Link>
+          </div>
           <div className="flex flex-col divide-y divide-brand-border">
             {recentWriting.map((post) => (
               <Link
@@ -87,8 +95,8 @@ export default function Home() {
               </Link>
             ))}
           </div>
-        )}
-      </section>
+        </section>
+      )}
     </div>
   )
 }

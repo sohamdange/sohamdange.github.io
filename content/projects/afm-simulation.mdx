@@ -9,6 +9,10 @@ tags:
 slug: afm-simulation
 featured: true
 summary: A tapping-mode AFM cantilever modeled as a driven, damped oscillator and solved in MATLAB. Six ODE solvers were scored against the closed-form linear solution before any nonlinearity was added. ode78 came out roughly fifty times more accurate, and that ranking is what makes the contact-regime results worth believing.
+homeTitle: Picking a solver you can trust for an atomic force microscope
+homeSummary: Six MATLAB solvers, scored on a version of the problem with a known answer. ode78 came out roughly fifty times more accurate, so it ran the hard version.
+homeFigure: SolverError
+homeFigureCaption: Peak error against the exact solution, log scale
 ---
 
 ## Problem Definition
@@ -164,6 +168,8 @@ measurable: it perturbs the trajectory far below anything an instrument would re
 rises with separation, close to linearly, until roughly z<sub>c</sub>* = 1, then flattens
 into the same insensitive region the van der Waals sweep found. The phase portraits
 separate cleanly at small separations instead of overlapping.
+
+<TipSimulatorFigure />
 
 The crossover is not a coincidence of the parameters. z<sub>c</sub>* = 1 is the separation
 at which the resting gap equals the free amplitude, the first point at which a freely

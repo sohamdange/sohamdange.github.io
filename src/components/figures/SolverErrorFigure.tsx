@@ -57,20 +57,10 @@ function Decade({ exponent }: { exponent: number }) {
   )
 }
 
-export default function SolverErrorFigure() {
+/** The drawing alone, without eyebrow or caption. The home page uses it too. */
+export function SolverErrorDrawing() {
   return (
-    <Figure
-      eyebrow="Peak error against the analytical solution · steady state, log scale"
-      caption={
-        <>
-          Every solver run on the same linear problem (F<sub>ts</sub> = 0), where a
-          closed-form solution exists. ode78 (highlighted, larger dot) is roughly
-          fifty times more accurate than the next non-stiff solver and was carried into
-          the nonlinear runs. The two stiff solvers place mid-pack, which is what a
-          non-stiff problem should do to them.
-        </>
-      }
-    >
+    <>
       <div className="space-y-4">
         {results.map((solver) => (
           <div
@@ -126,6 +116,25 @@ export default function SolverErrorFigure() {
         </div>
         <span />
       </div>
+    </>
+  )
+}
+
+export default function SolverErrorFigure() {
+  return (
+    <Figure
+      eyebrow="Peak error against the analytical solution · steady state, log scale"
+      caption={
+        <>
+          Every solver run on the same linear problem (F<sub>ts</sub> = 0), where a
+          closed-form solution exists. ode78 (highlighted, larger dot) is roughly
+          fifty times more accurate than the next non-stiff solver and was carried into
+          the nonlinear runs. The two stiff solvers place mid-pack, which is what a
+          non-stiff problem should do to them.
+        </>
+      }
+    >
+      <SolverErrorDrawing />
     </Figure>
   )
 }
