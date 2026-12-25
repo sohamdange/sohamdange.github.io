@@ -1,9 +1,9 @@
 import CycleDynamicsFigure from '@/components/figures/CycleDynamicsFigure'
+import EngineCostFigure from '@/components/figures/EngineCostFigure'
 import ForceLawFigure from '@/components/figures/ForceLawFigure'
 import MechanismMountFigure from '@/components/figures/MechanismMountFigure'
 import PumpMechanismFigure from '@/components/figures/PumpMechanismFigure'
 import RigLayoutFigure from '@/components/figures/RigLayoutFigure'
-import SensorLayoutFigure from '@/components/figures/SensorLayoutFigure'
 import SolverErrorFigure from '@/components/figures/SolverErrorFigure'
 import SweepRangeFigure from '@/components/figures/SweepRangeFigure'
 import TransientDecayFigure from '@/components/figures/TransientDecayFigure'
@@ -17,11 +17,11 @@ import TransientDecayFigure from '@/components/figures/TransientDecayFigure'
  */
 export const mdxComponents = {
   CycleDynamicsFigure,
+  EngineCostFigure,
   ForceLawFigure,
   MechanismMountFigure,
   PumpMechanismFigure,
   RigLayoutFigure,
-  SensorLayoutFigure,
   SolverErrorFigure,
   SweepRangeFigure,
   TransientDecayFigure,

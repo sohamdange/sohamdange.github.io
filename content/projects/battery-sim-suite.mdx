@@ -10,9 +10,9 @@ slug: battery-sim-suite
 featured: true
 summary: A Windows app that simulates a battery pack cell by cell, from a single load step to ten years of daily use. It grew out of my master's thesis.
 homeTitle: A desktop tool that simulates battery packs cell by cell
-homeSummary: One pack, one load schedule, five cell models. In a simulated study built on it, two temperature sensors were enough to track all 192 cells of an air-cooled pack.
-homeFigure: SensorLayout
-homeFigureCaption: A 192-cell pack, with the two measured cells filled in
+homeSummary: Build a pack, give it a load, and see what happens to every cell. The cell model can be a fast circuit or detailed electrochemistry.
+homeFigure: EngineCost
+homeFigureCaption: Run time by cell model, for one cell over one cycle
 ---
 
 ## What It Is
@@ -26,17 +26,9 @@ up a load from single steps to years of use. The app then shows the current, vol
 temperature of each cell over time. The cell model can be a fast circuit or a detailed
 electrochemical one, based on the open-source PyBaMM library.
 
-## What It Has Shown
-
-Packs usually carry only a few temperature sensors. Nachiket Bhate and I used the app to ask how
-few are enough, and presented the answer at the PyBaMM Conference 2026. In simulation, two
-well-placed sensors were enough to estimate the temperature of all 192 cells in an air-cooled pack.
-
-<SensorLayoutFigure />
+<EngineCostFigure />
 
 ## Find Out More
 
 The [Battery Sim Suite website](https://sohamdange.github.io/battery-sim-releases/) has the free
-download, the full feature list, a getting-started guide and short videos. The
-[sensor study](https://sohamdange.github.io/battery-sim-releases/case-studies/thermal-sensor-placement/)
-is written up there too.
+download, the full feature list, a getting-started guide and short videos.
